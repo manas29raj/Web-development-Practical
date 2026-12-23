@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Calculator</title>
+</head>
+<body>
+  <h2>Simple Calculator</h2>
+
+  <input type="number" id="num1" placeholder="First number">
+  <input type="number" id="num2" placeholder="Second number"><br><br>
+
+  <button id="addBtn">Add (+)</button>
+  <button id="subBtn">Subtract (-)</button>
+  <button id="mulBtn">Multiply (×)</button>
+  <button id="divBtn">Divide (÷)</button>
+
+  <p id="result">Result: -</p>
+
+  <script>
+    function getInputs() {
+      const a = parseFloat(document.getElementById("num1").value);
+      const b = parseFloat(document.getElementById("num2").value);
+      return [a, b];
+    }
+
+    function add(a, b) { return a + b; }
+    function subtract(a, b) { return a - b; }
+    function multiply(a, b) { return a * b; }
+    function divide(a, b) {
+      if (b === 0) return "Cannot divide by zero";
+      return a / b;
+    }
+
+    function showResult(value) {
+      document.getElementById("result").textContent = "Result: " + value;
+    }
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const [a, b] = getInputs();
+      showResult(Number.isNaN(a) || Number.isNaN(b) ? "Enter both numbers" : add(a, b));
+    });
+
+    document.getElementById("subBtn").addEventListener("click", () => {
+      const [a, b] = getInputs();
+      showResult(Number.isNaN(a) || Number.isNaN(b) ? "Enter both numbers" : subtract(a, b));
+    });
+
+    document.getElementById("mulBtn").addEventListener("click", () => {
+      const [a, b] = getInputs();
+      showResult(Number.isNaN(a) || Number.isNaN(b) ? "Enter both numbers" : multiply(a, b));
+    });
+
+    document.getElementById("divBtn").addEventListener("click", () => {
+      const [a, b] = getInputs();
+      showResult(Number.isNaN(a) || Number.isNaN(b) ? "Enter both numbers" : divide(a, b));
+    });
+  </script>
+</body>
+</html>
